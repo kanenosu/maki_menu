@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IZAKAYA MENU GLOBAL</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>居酒屋 万喜 MAKI</h1>
+    <div class="lang-scroll-wrapper">
+        <div class="lang-switcher" id="lang-buttons">
+            </div>
+    </div>
+</header>
+
+<div id="menu-container" class="menu-container"></div>
+
+<button id="view-order-btn" class="view-order-btn hidden" onclick="openCart()">
+    <span id="order-count">0</span> Order List / 注文確認
+</button>
+
+<div id="cart-modal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Order List</h2>
+            <button class="close-btn" onclick="closeCart()">×</button>
+        </div>
+        <p class="modal-note">Please show this screen to the staff.<br>スタッフにこの画面を見せてください。</p>
+        
+        <div id="cart-items" class="cart-items">
+            </div>
+
+        <div class="cart-total">
+            
+        </div>
+        
+        <button class="clear-btn" onclick="clearCart()">Clear / リセット</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

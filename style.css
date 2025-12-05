@@ -1,0 +1,242 @@
+/* --- 既存のスタイル（省略なし） --- */
+:root {
+    --bg-color: #f8f9fa;
+    --card-bg: #ffffff;
+    --text-main: #333;
+    --accent: #d32f2f;
+    --header-bg: #222;
+}
+
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+    color: var(--text-main);
+    padding-bottom: 100px; /* ボタンとかぶらないように余白追加 */
+}
+
+/* (中略：header, lang-switcherなどは前のままでOK) */
+header {
+    background-color: var(--header-bg);
+    color: #fff;
+    padding: 10px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.lang-scroll-wrapper {
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch; 
+    padding: 0 10px 10px 10px;
+    scrollbar-width: none; 
+}
+.lang-switcher button {
+    background: #444;
+    color: #fff;
+    border: 1px solid #666;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-right: 5px; 
+}
+.lang-switcher button.active {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.menu-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+}
+.category-header {
+    grid-column: 1 / -1;
+    margin-top: 30px;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 5px;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* メニューカード：クリックできるようにカーソル変更 */
+.menu-item {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    cursor: pointer;
+    transition: transform 0.1s;
+    position: relative;
+}
+.menu-item:active {
+    transform: scale(0.98);
+    background-color: #fff8f8;
+}
+.item-name {
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 5px;
+}
+.item-price {
+    color: var(--accent);
+    font-weight: bold;
+    text-align: right;
+}
+
+/* --- 新規追加：フローティングボタン --- */
+.view-order-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    cursor: pointer;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.view-order-btn.hidden { display: none; }
+#order-count {
+    background: #fff;
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+}
+
+/* --- 新規追加：モーダル --- */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 300;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end; /* スマホ向けに下から出す */
+}
+.modal.hidden { display: none; }
+
+.modal-content {
+    background: #fff;
+    width: 100%;
+    max-width: 600px;
+    height: 80vh; /* 画面の8割 */
+    border-radius: 20px 20px 0 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    animation: slideUp 0.3s ease-out;
+}
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+}
+.close-btn {
+    background: none; border: none; font-size: 2rem; cursor: pointer;
+}
+.modal-note {
+    font-size: 0.9rem; color: #666; text-align: center; margin: 10px 0;
+    background: #f0f0f0; padding: 10px; border-radius: 8px;
+}
+
+/* カート内リスト */
+.cart-items {
+    flex-grow: 1;
+    overflow-y: auto;
+    margin-bottom: 10px;
+}
+.cart-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+.cart-names {
+    flex-grow: 1;
+}
+.cart-name-main {
+    font-size: 1rem; color: #555;
+}
+.cart-name-ja {
+    font-size: 1.2rem; font-weight: bold; color: #000; display: block;
+}
+.cart-price {
+    font-weight: bold; color: var(--accent); margin-left: 10px;
+    min-width: 60px; text-align: right;
+}
+.delete-item {
+    background: #ccc; border: none; color: #fff;
+    width: 24px; height: 24px; border-radius: 50%;
+    margin-left: 10px; cursor: pointer;
+}
+
+.cart-total {
+    font-size: 1.5rem; font-weight: bold; text-align: right; margin: 10px 0;
+}
+.clear-btn {
+    width: 100%; padding: 12px;
+    background: #666; color: #fff; border: none; border-radius: 8px;
+    font-size: 1rem; cursor: pointer;
+}
+
+
+/* ...既存のCSSの下に追加... */
+
+/* カート内の数量操作エリア */
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 10px;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background: #fff;
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0; /* iOSでのズレ防止 */
+}
+
+.qty-btn:active {
+    background: #eee;
+}
+
+.qty-display {
+    font-weight: bold;
+    font-size: 1.1rem;
+    min-width: 20px;
+    text-align: center;
+}
